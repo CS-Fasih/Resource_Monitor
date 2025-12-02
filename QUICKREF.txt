@@ -1,0 +1,163 @@
+┌─────────────────────────────────────────────────────────────────────┐
+│           SYSTEM RESOURCE MONITOR - QUICK REFERENCE                 │
+└─────────────────────────────────────────────────────────────────────┘
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ QUICK START
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+ ▶ Run with script:        ./run.sh
+ ▶ Run with Makefile:      make run
+ ▶ Stop the monitor:       Press Ctrl+C
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ COMPILATION OPTIONS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+ Using run.sh (Automated):
+   ./run.sh
+
+ Using Makefile:
+   make              # Compile only
+   make run          # Compile and run
+   make clean        # Remove binaries
+   make cleanall     # Remove binaries and logs
+
+ Manual Compilation:
+   gcc -std=c99 -Wall -Wextra -O2 monitor.c -o monitor
+   ./monitor
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ FILE DESCRIPTIONS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+ monitor.c              Main C source code (21 KB)
+ run.sh                 Bash execution script (executable)
+ Makefile              Build automation file
+ README.md             User documentation
+ DOCUMENTATION.md      Technical documentation
+ QUICKREF.txt          This file
+ 
+ Generated Files:
+ monitor               Compiled executable
+ system_monitor.log    Runtime log file (timestamped entries)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ MONITORING FEATURES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+ ✓ CPU Usage           Real-time percentage (formula-based)
+ ✓ Memory Usage        Percentage and MB used/total
+ ✓ Network Usage       RX/TX bytes and speed (Mbps)
+ ✓ System Info         Hostname and timestamp
+ ✓ Logging             Automatic logging to system_monitor.log
+ ✓ Refresh Rate        5-second intervals for data collection
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ TECHNICAL DETAILS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+ Language:             C (C99 Standard)
+ Platform:             Linux (Ubuntu)
+ 
+ System Calls Used:
+   • fork()            Create child processes
+   • pipe()            Create IPC channels
+   • open()            Open /proc files
+   • read()            Read file/pipe data
+   • write()           Write to pipes/log
+   • close()           Close file descriptors
+   • sleep()           Control intervals
+   • fcntl()           Non-blocking I/O
+
+ Process Architecture:
+   Parent Process      → Dashboard & Display
+   Child Process 1     → CPU Monitor
+   Child Process 2     → Memory Monitor  
+   Child Process 3     → Network Monitor
+
+ Data Sources:
+   /proc/stat          → CPU statistics
+   /proc/meminfo       → Memory information
+   /proc/net/dev       → Network interface data
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ FORMULAS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+ CPU Usage:
+   CPU% = ((user + nice + system) / total_time) × 100
+
+ Memory Usage:
+   MEM% = ((MemTotal - MemAvailable) / MemTotal) × 100
+
+ Network Speed:
+   Speed (Mbps) = (bytes × 8) / (time_seconds × 1024 × 1024)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ TROUBLESHOOTING
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+ Problem: GCC not found
+ Solution: sudo apt-get install build-essential
+
+ Problem: Permission denied
+ Solution: chmod +x run.sh
+
+ Problem: Cannot read /proc files
+ Solution: Ensure you're on a Linux system with /proc mounted
+
+ Problem: Monitor won't stop
+ Solution: Press Ctrl+C or kill the process: pkill monitor
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ VIEWING LOGS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+ View all logs:
+   cat system_monitor.log
+
+ View last 20 entries:
+   tail -20 system_monitor.log
+
+ Follow logs in real-time:
+   tail -f system_monitor.log
+
+ Clear logs:
+   > system_monitor.log
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ SYSTEM REQUIREMENTS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+ ✓ Linux OS (Ubuntu recommended)
+ ✓ GCC Compiler (C99 support)
+ ✓ /proc filesystem (standard on Linux)
+ ✓ POSIX-compliant system
+ ✓ Terminal with ANSI color support (optional)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ USEFUL COMMANDS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+ Check if monitor is running:
+   ps aux | grep monitor
+
+ Kill the monitor:
+   pkill monitor
+
+ Check GCC version:
+   gcc --version
+
+ Verify /proc files:
+   cat /proc/stat
+   cat /proc/meminfo
+   cat /proc/net/dev
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+For detailed technical information, see DOCUMENTATION.md
+For general usage instructions, see README.md
+
+Author: Muhammad Fasih
+Date: December 2, 2025

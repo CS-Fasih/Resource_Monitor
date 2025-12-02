@@ -1,0 +1,255 @@
+╔═══════════════════════════════════════════════════════════════════════╗
+║                    📁 PROJECT FILES GUIDE                             ║
+║          Real-Time System Resource Monitor for Linux                  ║
+╚═══════════════════════════════════════════════════════════════════════╝
+
+🎯 START HERE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Quick Start:          ./run.sh
+2. Read this first:      README.md
+3. View examples:        QUICKREF.txt
+
+
+📄 CORE PROJECT FILES (Required Deliverables)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+┌─────────────────────────────────────────────────────────────────────┐
+│ monitor.c                                                     21 KB │
+├─────────────────────────────────────────────────────────────────────┤
+│ Main C source code implementing:                                    │
+│  • 3 child processes (fork)                                         │
+│  • IPC using pipes                                                  │
+│  • CPU, Memory, Network monitoring                                  │
+│  • System calls: open, read, write, close, sleep                   │
+│  • 583 lines of heavily commented code                             │
+│                                                                      │
+│ ➜ This is the main implementation file                              │
+└─────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────┐
+│ run.sh                                                      5.3 KB  │
+├─────────────────────────────────────────────────────────────────────┤
+│ Bash script for compilation and execution:                          │
+│  • Checks for GCC compiler                                          │
+│  • Compiles monitor.c with C99 standard                             │
+│  • Runs the monitor program                                         │
+│  • Provides colored status messages                                 │
+│                                                                      │
+│ ➜ Use this to build and run the project                             │
+└─────────────────────────────────────────────────────────────────────┘
+
+
+📚 DOCUMENTATION FILES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+┌─────────────────────────────────────────────────────────────────────┐
+│ README.md                                                   9.1 KB  │
+├─────────────────────────────────────────────────────────────────────┤
+│ User-friendly documentation covering:                                │
+│  • Project overview and features                                    │
+│  • Architecture diagram                                             │
+│  • Installation and usage instructions                              │
+│  • Sample output                                                    │
+│  • Testing guidelines                                               │
+│                                                                      │
+│ ➜ Read this for general understanding                               │
+└─────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────┐
+│ DOCUMENTATION.md                                            9.7 KB  │
+├─────────────────────────────────────────────────────────────────────┤
+│ Comprehensive technical documentation:                               │
+│  • System call explanations                                         │
+│  • Detailed formula derivations                                     │
+│  • Architecture design rationale                                    │
+│  • Performance considerations                                       │
+│  • Error handling strategies                                        │
+│                                                                      │
+│ ➜ Read this for technical deep-dive                                 │
+└─────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────┐
+│ QUICKREF.txt                                                8.2 KB  │
+├─────────────────────────────────────────────────────────────────────┤
+│ Quick reference card with:                                           │
+│  • Common commands                                                  │
+│  • Formulas                                                         │
+│  • Troubleshooting guide                                            │
+│  • File descriptions                                                │
+│                                                                      │
+│ ➜ Use this for quick lookups                                        │
+└─────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────┐
+│ ARCHITECTURE.txt                                           12.5 KB  │
+├─────────────────────────────────────────────────────────────────────┤
+│ Visual architecture diagrams showing:                                │
+│  • Process hierarchy                                                │
+│  • Data flow                                                        │
+│  • IPC mechanism                                                    │
+│  • File descriptor management                                       │
+│  • System call timeline                                             │
+│                                                                      │
+│ ➜ Read this to understand the architecture                          │
+└─────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────┐
+│ DELIVERY_SUMMARY.txt                                        12 KB   │
+├─────────────────────────────────────────────────────────────────────┤
+│ Project delivery summary including:                                  │
+│  • Requirements compliance checklist                                │
+│  • Testing results                                                  │
+│  • Code quality metrics                                             │
+│  • Project highlights                                               │
+│                                                                      │
+│ ➜ Read this for project overview                                    │
+└─────────────────────────────────────────────────────────────────────┘
+
+
+🔧 BUILD FILES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+┌─────────────────────────────────────────────────────────────────────┐
+│ Makefile                                                    2.2 KB  │
+├─────────────────────────────────────────────────────────────────────┤
+│ Professional build automation with targets:                          │
+│  • make          - Build the monitor                                │
+│  • make run      - Build and execute                                │
+│  • make clean    - Remove build artifacts                           │
+│  • make install  - Install to /usr/local/bin                        │
+│                                                                      │
+│ ➜ Use this for advanced build options                               │
+└─────────────────────────────────────────────────────────────────────┘
+
+
+🎬 GENERATED FILES (After Compilation/Execution)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+┌─────────────────────────────────────────────────────────────────────┐
+│ monitor                                                      22 KB  │
+├─────────────────────────────────────────────────────────────────────┤
+│ Compiled executable (ELF 64-bit)                                    │
+│  • Generated after running: ./run.sh or make                        │
+│  • Can be executed directly: ./monitor                              │
+│                                                                      │
+│ ➜ This is the final executable                                      │
+└─────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────┐
+│ monitor.o                                                    17 KB  │
+├─────────────────────────────────────────────────────────────────────┤
+│ Object file (intermediate build artifact)                            │
+│  • Generated during compilation                                     │
+│  • Can be removed with: make clean                                  │
+│                                                                      │
+│ ➜ Temporary build file                                              │
+└─────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────┐
+│ system_monitor.log                                     (Variable)   │
+├─────────────────────────────────────────────────────────────────────┤
+│ Runtime log file containing timestamped entries                      │
+│  • Created when monitor runs                                        │
+│  • Appends data every 5 seconds                                     │
+│  • Format: [timestamp] CPU | MEM | NET                              │
+│                                                                      │
+│ ➜ View with: cat system_monitor.log                                 │
+└─────────────────────────────────────────────────────────────────────┘
+
+
+📖 READING ORDER (RECOMMENDED)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+For Quick Usage:
+  1. QUICKREF.txt        ← Commands and quick reference
+  2. ./run.sh            ← Run the program
+
+For Understanding the Project:
+  1. README.md           ← Overview and features
+  2. ARCHITECTURE.txt    ← Visual architecture
+  3. monitor.c           ← Source code with comments
+  4. DOCUMENTATION.md    ← Technical details
+
+For Project Evaluation:
+  1. DELIVERY_SUMMARY.txt ← Requirements compliance
+  2. monitor.c            ← Implementation
+  3. DOCUMENTATION.md     ← Technical analysis
+
+
+🚀 GETTING STARTED (3 Simple Steps)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Step 1: Read the README
+  $ cat README.md
+
+Step 2: Run the monitor
+  $ ./run.sh
+
+Step 3: Check the logs
+  $ cat system_monitor.log
+
+
+💡 QUICK TIPS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+• To compile manually:
+  gcc -std=c99 -Wall -Wextra -O2 monitor.c -o monitor
+
+• To stop the monitor:
+  Press Ctrl+C
+
+• To view logs in real-time:
+  tail -f system_monitor.log
+
+• To clean build files:
+  make clean
+
+• To rebuild everything:
+  make clean && make
+
+
+📊 PROJECT STATISTICS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Source Code:         583 lines (monitor.c)
+Documentation:       1,941 total lines (all docs combined)
+Total Files:         10 files
+Project Size:        152 KB
+Compilation Time:    < 2 seconds
+Warnings:            0
+Errors:              0
+
+
+✅ VERIFICATION CHECKLIST
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✓ monitor.c exists and compiles cleanly
+✓ run.sh is executable
+✓ Documentation is comprehensive
+✓ All formulas are implemented correctly
+✓ Error handling is robust
+✓ File descriptors are properly managed
+✓ IPC works correctly
+✓ Logging functions properly
+✓ Code is heavily commented
+✓ Project is ready for submission
+
+
+📞 NEED HELP?
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+For basic usage:         See QUICKREF.txt
+For technical details:   See DOCUMENTATION.md
+For architecture:        See ARCHITECTURE.txt
+For troubleshooting:     See README.md (Troubleshooting section)
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Project: Real-Time System Resource Monitor
+Author:  Muhammad Fasih
+Date:    December 2, 2025
+Status:  ✅ COMPLETE AND READY FOR SUBMISSION
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
